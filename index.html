@@ -1,0 +1,223 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<!-- SPECIAL PREMIUM FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+/* Animated stars */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:bgMove 70s linear infinite;
+opacity:.35;
+}
+
+@keyframes bgMove{
+from{transform:translate(0,0);}
+to{transform:translate(-50%,-50%);}
+}
+
+/* Card */
+.container{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,215,0,.25);
+animation:fade 2s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(40px);}
+}
+
+/* SPECIAL HAPPY BIRTHDAY FONT */
+.title{
+font-family:'Great Vibes',cursive;
+font-size:65px;
+color:#ffd700;
+text-shadow:
+0 0 10px gold,
+0 0 25px gold,
+0 0 40px orange;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+/* NAME STYLE */
+.name{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-top:10px;
+letter-spacing:2px;
+color:#fff;
+text-shadow:0 0 15px #fff;
+}
+
+/* Message typing */
+.message{
+margin-top:15px;
+font-size:18px;
+border-right:2px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 6s steps(60,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing{
+to{width:100%;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+/* Photo */
+.photo{
+width:280px;
+height:280px;
+margin:25px auto;
+border-radius:50%;
+background:url("https://i.postimg.cc/Vv2Ckwvq/IMG-20260328-194905-319.jpg") center/cover;
+border:4px solid gold;
+box-shadow:0 0 30px gold;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+/* Button */
+button{
+padding:14px 35px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+background:linear-gradient(45deg,gold,orange);
+font-weight:bold;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px gold;
+}
+
+/* Cake */
+.cake{
+display:none;
+font-size:90px;
+margin-top:20px;
+animation:bounce 1.3s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-20px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="https://image2url.com/r2/default/audio/1774709877489-39c79e84-ad77-4b1e-84fc-d0fd0f4fc5c9.m4a">
+</audio>
+
+<div class="container">
+
+<div class="title">Happy Birthday</div>
+
+<!-- NAME AUTO SHOW -->
+<div class="name" id="username"></div>
+
+<div class="message">
+May your dreams shine brighter than stars. <Br>God Bless you My dear bestfriend.✨
+</div>
+
+<div class="photo"></div>
+
+<button onclick="celebrate()">Celebrate 🎉</button>
+
+<div class="cake" id="cake">🎂</div>
+
+</div>
+
+<script>
+
+/* ===== WRITE NAME HERE ONLY ===== */
+const NAME = "Aashika ji";
+/* ================================ */
+
+document.getElementById("username").innerText = NAME;
+
+function celebrate(){
+
+document.getElementById("music").play();
+document.getElementById("cake").style.display="block";
+
+/* Confetti */
+for(let i=0;i<70;i++){
+let c=document.createElement("div");
+c.innerHTML="✨";
+c.style.position="absolute";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.fontSize="24px";
+c.style.animation="fall 4s linear forwards";
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),4000);
+}
+}
+
+/* Falling animation */
+const style=document.createElement('style');
+style.innerHTML=`
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
